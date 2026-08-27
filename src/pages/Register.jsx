@@ -46,7 +46,14 @@ const Register = () => {
       alert('Registration successful! Please login.');
       navigate('/login');
     } catch (err) {
-      setError(err.response?.data?.detail || 'Registration failed. Try again.');
+      const errDetail = err.response?.data?.detail;
+      const errMsg = typeof errDetail === 'string'
+      ? errDetail
+      : Array.isArray(errDetail)
+      ? errDetail.map(e => e.msg || JSON.stringify(e)).join(', ')
+      : 'Registration failed. Try again.';
+      setError(errMsg);
+      
     } finally {
       setLoading(false);
     }
