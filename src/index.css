@@ -1,13 +1,201 @@
-body {
+/* ─── GLOBAL RESET ─────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  padding: 0;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f0f4f8;
+  color: #333;
+}
+
+/* ─── NAVBAR RESPONSIVE ─────────────────────────────────────── */
+nav {
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0.75rem 1rem !important;
+  height: auto !important;
+  min-height: 60px;
+}
+
+/* ─── PAGES: Max width + padding ────────────────────────────── */
+.page-container {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.card-container {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+/* ─── FORMS ─────────────────────────────────────────────────── */
+input, select, textarea {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  font-family: inherit;
+}
+
+/* ─── BUTTONS ───────────────────────────────────────────────── */
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* ─── STATS GRID ────────────────────────────────────────────── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ─── TABS ──────────────────────────────────────────────────── */
+.tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+}
+
+/* ─── MOBILE: <= 600px ──────────────────────────────────────── */
+@media (max-width: 600px) {
+
+  /* Navbar */
+  nav {
+    padding: 0.75rem !important;
+  }
+
+  nav > div:last-child {
+    gap: 6px !important;
+    flex-wrap: wrap;
+  }
+
+  /* Page padding */
+  .page-container,
+  .card-container {
+    padding: 1rem 0.75rem;
+  }
+
+  /* Cards */
+  div[style*="maxWidth: '600px'"],
+  div[style*="maxWidth: '700px'"],
+  div[style*="maxWidth: '750px'"],
+  div[style*="maxWidth: '850px'"],
+  div[style*="maxWidth: '900px'"] {
+    max-width: 100% !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  /* Stats row — 2 columns on mobile */
+  .stats-grid,
+  div[style*="gridTemplateColumns"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Flex rows → wrap on mobile */
+  div[style*="display: 'flex'"] {
+    flex-wrap: wrap;
+  }
+
+  /* Filter row stack */
+  div[style*="filterRow"] {
+    flex-direction: column !important;
+  }
+
+  /* Action buttons wrap */
+  div[style*="actionRow"] {
+    flex-wrap: wrap !important;
+  }
+
+  /* Form card full width */
+  div[style*="padding: '2rem'"] {
+    padding: 1.25rem 1rem !important;
+  }
+
+  /* Buttons full width on mobile */
+  button[style*="width: '100%'"] {
+    font-size: 15px !important;
+  }
+
+  /* Notification dropdown full width */
+  div[style*="width: '320px'"] {
+    width: calc(100vw - 2rem) !important;
+    right: -1rem !important;
+  }
+
+  /* Table/donation cards */
+  div[style*="justifyContent: 'space-between'"] {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Tabs wrap */
+  div[style*="display: 'flex'"][style*="gap: '10px'"] {
+    flex-wrap: wrap;
+  }
+
+  /* Hide long text on mobile */
+  span[style*="userName"] {
+    display: none;
+  }
+
+  /* Stats row 2x2 grid on mobile */
+  div[style*="statsRow"] {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  /* Hero banner text */
+  h3[style*="fontSize: '22px'"] {
+    font-size: 18px !important;
+  }
+}
+
+/* ─── TABLET: 601px - 900px ─────────────────────────────────── */
+@media (min-width: 601px) and (max-width: 900px) {
+  .page-container {
+    padding: 1.5rem 1.25rem;
+  }
+
+  div[style*="maxWidth: '850px'"],
+  div[style*="maxWidth: '900px'"] {
+    max-width: 100% !important;
+    padding: 1.25rem !important;
+  }
+}
+
+/* ─── SCROLLBAR STYLING ─────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #2d6a4f;
+  border-radius: 3px;
+}
+
+/* ─── FOCUS STYLES ──────────────────────────────────────────── */
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid #2d6a4f;
+  outline-offset: 1px;
+}
+
+/* ─── LINK STYLES ───────────────────────────────────────────── */
+a {
+  color: #2d6a4f;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
 }
