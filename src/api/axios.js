@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const API = axios.create({
-  baseURL: 'http://127.0.0.1:8000',  // tumhara FastAPI backend
+  baseURL: 'https://donation-platform-api-t80x.onrender.com',  // tumhara FastAPI backend
 });
 
 // Har request mein automatically token attach ho jayega agar available ho
